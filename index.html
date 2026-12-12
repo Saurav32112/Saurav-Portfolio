@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saurav Gathiyawala — iOS Developer</title>
+  <meta name="description" content="iOS Developer with 15+ live App Store apps. Specialising in SwiftUI, CoreML AI integration, GPS apps & more. Available for freelance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-2: #f0efec;
+      --text: #1a1a18;
+      --text-sec: #5a5a55;
+      --text-muted: #9a9a92;
+      --border: rgba(0,0,0,0.08);
+      --border-strong: rgba(0,0,0,0.14);
+      --accent: #3b5bdb;
+      --accent-bg: #eef2ff;
+      --accent-text: #2f4ac0;
+      --pro: #6741d9;
+      --pro-bg: #f3eeff;
+      --pro-text: #5230b8;
+      --success: #2f9e44;
+      --success-bg: #ebfbee;
+      --success-text: #236e31;
+      --warning-bg: #fff9db;
+      --warning-text: #886a00;
+      --radius: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141413;
+        --surface: #1e1e1c;
+        --surface-2: #252523;
+        --text: #f0f0ec;
+        --text-sec: #a0a09a;
+        --text-muted: #666660;
+        --border: rgba(255,255,255,0.08);
+        --border-strong: rgba(255,255,255,0.14);
+        --accent: #748ffc;
+        --accent-bg: #1e2456;
+        --accent-text: #91a7ff;
+        --pro: #9775fa;
+        --pro-bg: #2a1f4a;
+        --pro-text: #b197fc;
+        --success: #51cf66;
+        --success-bg: #0e2e16;
+        --success-text: #69db7c;
+        --warning-bg: #2e2600;
+        --warning-text: #ffd43b;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sec);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--surface);
+      background: var(--text);
+      border: none;
+      padding: 7px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .nav-cta:hover { opacity: 0.8; }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section { padding: 4rem 0; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 5rem 0 4rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      background: var(--accent-bg);
+      border: 0.5px solid rgba(59,91,219,0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero-tag span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--text-sec);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-sec);
+      max-width: 520px;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--surface);
+      background: var(--text);
+      padding: 10px 22px;
+      border-radius: 9px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { opacity: 0.82; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      padding: 10px 22px;
+      border-radius: 9px;
+      border: 0.5px solid var(--border-strong);
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .btn-secondary:hover { background: var(--surface); }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat { }
+
+    .hero-stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .hero-stat-divider {
+      width: 0.5px;
+      background: var(--border-strong);
+      align-self: stretch;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-sec);
+      margin-bottom: 32px;
+    }
+
+    /* ── FILTER TABS ── */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 0.5px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-sec);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    /* ── APP GRID ── */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+
+    .app-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+    }
+
+    .app-card.hidden { display: none; }
+
+    .app-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .app-info { flex: 1; min-width: 0; }
+
+    .app-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .app-category {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .app-desc {
+      font-size: 13px;
+      color: var(--text-sec);
+      line-height: 1.55;
+    }
+
+    .app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-ai { background: var(--pro-bg); color: var(--pro-text); }
+    .badge-utility { background: var(--accent-bg); color: var(--accent-text); }
+    .badge-managed { background: var(--success-bg); color: var(--success-text); }
+    .badge-gps { background: var(--warning-bg); color: var(--warning-text); }
+
+    .app-store-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .app-store-pill svg { width: 12px; height: 12px; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .skill-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .skill-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sec);
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .exp-item:last-child { border-bottom: none; }
+
+    .exp-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    .exp-role {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .exp-company {
+      font-size: 13px;
+      color: var(--text-sec);
+      margin-bottom: 10px;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-bullets li {
+      font-size: 13px;
+      color: var(--text-sec);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+      font-size: 11px;
+      top: 2px;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      text-align: center;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 40px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .contact-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--accent-text);
+      margin: 0 auto 20px;
+    }
+
+    .contact-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      font-size: 14px;
+      color: var(--text-sec);
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 24px 2rem;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .container { padding: 0 1rem; }
+      .hero { padding: 3rem 0 2.5rem; }
+      section { padding: 3rem 0; }
+      .exp-item { grid-template-columns: 1fr; gap: 4px; }
+      .exp-date { font-size: 11px; }
+      .contact-card { padding: 32px 24px; }
+      .hero-stat-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">SG</a>
+    <ul class="nav-links">
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Hire me</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tag"><span></span> Available for freelance</div>
+      <h1>iOS Developer<br><em>building apps people</em><br>actually use.</h1>
+      <p class="hero-desc">
+        Hi, I'm Saurav — an iOS developer from Surat with 15+ live apps on the App Store.
+        I specialise in SwiftUI, AI/ML integration via CoreML, and GPS-powered apps.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#apps">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2"/><path d="M8 12h8M12 8l4 4-4 4"/></svg>
+          View my apps
+        </a>
+        <a class="btn-secondary" href="mailto:saurav.gathiyawala31@gmail.com">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Get in touch
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">15+</div>
+          <div class="hero-stat-label">Live App Store apps</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">2+</div>
+          <div class="hero-stat-label">Years iOS development</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">MCA</div>
+          <div class="hero-stat-label">Master's in Computer Apps</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPS -->
+  <section id="apps">
+    <div class="container">
+      <p class="section-label">Portfolio</p>
+      <h2 class="section-title">Apps on the App Store</h2>
+      <p class="section-desc">Every app below is live and downloadable. Tap any card to view it on the App Store.</p>
+
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterApps('all', this)">All apps</button>
+        <button class="filter-btn" onclick="filterApps('ai', this)">AI / ML</button>
+        <button class="filter-btn" onclick="filterApps('utility', this)">Utility</button>
+        <button class="filter-btn" onclick="filterApps('gps', this)">GPS / Maps</button>
+        <button class="filter-btn" onclick="filterApps('managed', this)">Managed</button>
+      </div>
+
+      <div class="apps-grid" id="appsGrid">
+
+        <a class="app-card" data-cat="ai" href="https://apps.apple.com/in/app/ai-body-builder-muscle-photo/id1088570185" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">💪</div>
+            <div class="app-info">
+              <div class="app-name">AI Body Builder</div>
+              <div class="app-category">Photo & Video</div>
+            </div>
+          </div>
+          <div class="app-desc">AI-powered muscle photo montage generator with body transformation effects using CoreML.</div>
+          <div class="app-footer">
+            <span class="badge badge-ai">AI / ML</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="utility" href="https://apps.apple.com/in/app/super-hearing-clear-sound-amp/id6742215948" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🎧</div>
+            <div class="app-info">
+              <div class="app-name">Super Hearing</div>
+              <div class="app-category">Utilities</div>
+            </div>
+          </div>
+          <div class="app-desc">Real-time sound amplifier with live audio processing for clearer hearing on iPhone.</div>
+          <div class="app-footer">
+            <span class="badge badge-utility">Utility</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="gps" href="https://apps.apple.com/in/app/gps-field-area-land-measure/id6670267325" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🗺️</div>
+            <div class="app-info">
+              <div class="app-name">GPS Field Area</div>
+              <div class="app-category">Productivity</div>
+            </div>
+          </div>
+          <div class="app-desc">Measure land and field areas using GPS with MapKit and CoreLocation integration.</div>
+          <div class="app-footer">
+            <span class="badge badge-gps">GPS / Maps</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="ai" href="https://apps.apple.com/in/app/ai-email-essay-homework-help/id6746627868" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">✍️</div>
+            <div class="app-info">
+              <div class="app-name">AI Email & Essay Help</div>
+              <div class="app-category">Productivity</div>
+            </div>
+          </div>
+          <div class="app-desc">AI writing assistant that drafts emails, essays and homework answers instantly.</div>
+          <div class="app-footer">
+            <span class="badge badge-ai">AI / ML</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="ai" href="https://apps.apple.com/in/app/ai-magic-voice-changer/id6746715533" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🎙️</div>
+            <div class="app-info">
+              <div class="app-name">AI Magic Voice Changer</div>
+              <div class="app-category">Entertainment</div>
+            </div>
+          </div>
+          <div class="app-desc">Real-time voice transformation with multiple AI-powered effects and filters.</div>
+          <div class="app-footer">
+            <span class="badge badge-ai">AI / ML</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="ai" href="https://apps.apple.com/in/app/monkey-vlog-ai-monkey-video/id6747474440" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🐒</div>
+            <div class="app-info">
+              <div class="app-name">Monkey Vlog AI</div>
+              <div class="app-category">Photo & Video</div>
+            </div>
+          </div>
+          <div class="app-desc">AI monkey video creator for viral short-form entertainment content.</div>
+          <div class="app-footer">
+            <span class="badge badge-ai">AI / ML</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="ai" href="https://apps.apple.com/in/app/military-ai-portrait-generator/id959282563" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🎖️</div>
+            <div class="app-info">
+              <div class="app-name">Military AI Portrait</div>
+              <div class="app-category">Photo & Video</div>
+            </div>
+          </div>
+          <div class="app-desc">Generate military-style AI portraits using CoreML Vision framework.</div>
+          <div class="app-footer">
+            <span class="badge badge-ai">AI / ML</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="ai" href="https://apps.apple.com/in/app/ai-six-pack-abs-photo-camera/id1167997984" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🏋️</div>
+            <div class="app-info">
+              <div class="app-name">AI Six Pack Abs</div>
+              <div class="app-category">Photo & Video</div>
+            </div>
+          </div>
+          <div class="app-desc">AI photo editor for visualising body transformation and six-pack abs.</div>
+          <div class="app-footer">
+            <span class="badge badge-ai">AI / ML</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="utility" href="https://apps.apple.com/in/app/birthday-song-video-maker/id6749371266" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🎂</div>
+            <div class="app-info">
+              <div class="app-name">Birthday Song Maker</div>
+              <div class="app-category">Entertainment</div>
+            </div>
+          </div>
+          <div class="app-desc">Personalised birthday song video creator with photos, music, and animations.</div>
+          <div class="app-footer">
+            <span class="badge badge-utility">Utility</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="ai" href="https://apps.apple.com/in/app/ai-smoke-name-photo-art-editor/id1219973609" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">💨</div>
+            <div class="app-info">
+              <div class="app-name">AI Smoke Name Art</div>
+              <div class="app-category">Photo & Video</div>
+            </div>
+          </div>
+          <div class="app-desc">Create smoke, fire and neon text art effects from names and photos.</div>
+          <div class="app-footer">
+            <span class="badge badge-ai">AI / ML</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="ai" href="https://apps.apple.com/in/app/try-on-ai-cloth-outfits/id6751283843" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">👗</div>
+            <div class="app-info">
+              <div class="app-name">Try On AI — Outfits</div>
+              <div class="app-category">Shopping</div>
+            </div>
+          </div>
+          <div class="app-desc">Virtual AI outfit try-on using Vision framework body pose detection.</div>
+          <div class="app-footer">
+            <span class="badge badge-ai">AI / ML</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="utility" href="https://apps.apple.com/in/app/network-scan-device-tracker/id6751884655" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">📡</div>
+            <div class="app-info">
+              <div class="app-name">Network Scanner</div>
+              <div class="app-category">Utilities</div>
+            </div>
+          </div>
+          <div class="app-desc">Scan and track all devices connected to your local WiFi network.</div>
+          <div class="app-footer">
+            <span class="badge badge-utility">Utility</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="ai" href="https://apps.apple.com/in/app/retro-style-ai-3d-model/id6752281326" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🕹️</div>
+            <div class="app-info">
+              <div class="app-name">Retro AI 3D Model</div>
+              <div class="app-category">Entertainment</div>
+            </div>
+          </div>
+          <div class="app-desc">Generate retro-style AI 3D model art from photos with vintage filters.</div>
+          <div class="app-footer">
+            <span class="badge badge-ai">AI / ML</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="gps" href="https://apps.apple.com/in/app/router-wifi-password-on-map/id6752849780" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">📶</div>
+            <div class="app-info">
+              <div class="app-name">Router WiFi on Map</div>
+              <div class="app-category">Utilities</div>
+            </div>
+          </div>
+          <div class="app-desc">View nearby WiFi routers and signal strength pinned on a live Google Map.</div>
+          <div class="app-footer">
+            <span class="badge badge-gps">GPS / Maps</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="utility" href="https://apps.apple.com/in/app/music-remover-audio-separator/id6752768146" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🎵</div>
+            <div class="app-info">
+              <div class="app-name">Music Remover</div>
+              <div class="app-category">Music</div>
+            </div>
+          </div>
+          <div class="app-desc">Separate vocals from instrumentals with AI-powered audio stem separation.</div>
+          <div class="app-footer">
+            <span class="badge badge-utility">Utility</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="utility" href="https://apps.apple.com/in/app/shakebug-bug-screen-recorder/id6798191301?mt=12" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🐞</div>
+            <div class="app-info">
+              <div class="app-name">ShakeBug — Bug Screen Recorder</div>
+              <div class="app-category">Developer Tools</div>
+            </div>
+          </div>
+          <div class="app-desc">Record the screen and capture bugs with a shake, built from scratch for faster bug reporting.</div>
+          <div class="app-footer">
+            <span class="badge badge-utility">Utility</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="managed" href="https://apps.apple.com/in/app/billnama-invoice-gst-billing/id1444998056" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🧾</div>
+            <div class="app-info">
+              <div class="app-name">BillNama — GST Billing</div>
+              <div class="app-category">Business</div>
+            </div>
+          </div>
+          <div class="app-desc">Complete GST invoice and billing management app for Indian SMEs.</div>
+          <div class="app-footer">
+            <span class="badge badge-managed">Managed</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="managed" href="https://apps.apple.com/in/app/rto-echallan-vehicle-info/id1493327312" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🚗</div>
+            <div class="app-info">
+              <div class="app-name">RTO eChallan Info</div>
+              <div class="app-category">Utilities</div>
+            </div>
+          </div>
+          <div class="app-desc">Check vehicle registration, RTO details and eChallan traffic fines.</div>
+          <div class="app-footer">
+            <span class="badge badge-managed">Managed</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="managed" href="https://apps.apple.com/in/app/vidtime-video-editor-music/id1580729391" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🎬</div>
+            <div class="app-info">
+              <div class="app-name">VidTime Video Editor</div>
+              <div class="app-category">Photo & Video</div>
+            </div>
+          </div>
+          <div class="app-desc">Full-featured video editor with music overlay, trimming and timeline tools.</div>
+          <div class="app-footer">
+            <span class="badge badge-managed">Managed</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="managed" href="https://apps.apple.com/in/app/wineonline-ca/id1344837323" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🍷</div>
+            <div class="app-info">
+              <div class="app-name">WineOnline.ca</div>
+              <div class="app-category">Shopping</div>
+            </div>
+          </div>
+          <div class="app-desc">Maintained and updated this wine shopping app for the Canadian market.</div>
+          <div class="app-footer">
+            <span class="badge badge-managed">Managed</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="managed" href="https://apps.apple.com/in/app/scancopy-pdf-scanner-ocr/id1542191010" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">📄</div>
+            <div class="app-info">
+              <div class="app-name">ScanCopy — PDF Scanner & OCR</div>
+              <div class="app-category">Productivity</div>
+            </div>
+          </div>
+          <div class="app-desc">Document scanner with OCR and PDF export, maintained and kept current.</div>
+          <div class="app-footer">
+            <span class="badge badge-managed">Managed</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="managed" href="https://apps.apple.com/in/app/cleanerbot-clean-up-storage/id6744242998" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🧹</div>
+            <div class="app-info">
+              <div class="app-name">CleanerBot — Clean Up Storage</div>
+              <div class="app-category">Utilities</div>
+            </div>
+          </div>
+          <div class="app-desc">Storage clean-up utility, managed with ongoing updates and fixes.</div>
+          <div class="app-footer">
+            <span class="badge badge-managed">Managed</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="managed" href="https://apps.apple.com/in/app/videocopy-video-editor-play/id1472976157" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">🎞️</div>
+            <div class="app-info">
+              <div class="app-name">VideoCopy — Video Editor</div>
+              <div class="app-category">Photo &amp; Video</div>
+            </div>
+          </div>
+          <div class="app-desc">Video editor and player app, maintained and updated.</div>
+          <div class="app-footer">
+            <span class="badge badge-managed">Managed</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+        <a class="app-card" data-cat="managed" href="https://apps.apple.com/in/app/vizeey/id1594869444" target="_blank" rel="noopener">
+          <div class="app-top">
+            <div class="app-icon">✨</div>
+            <div class="app-info">
+              <div class="app-name">Vizeey</div>
+              <div class="app-category">Managed &amp; Redesigned</div>
+            </div>
+          </div>
+          <div class="app-desc">Managed the app, redesigned the UI and shipped feature updates.</div>
+          <div class="app-footer">
+            <span class="badge badge-managed">Managed + UI</span>
+            <span class="app-store-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-label">Technical Skills</p>
+      <h2 class="section-title">What I build with</h2>
+      <p class="section-desc">Full iOS development stack — from language and UI to AI, maps, data, and distribution.</p>
+
+      <div style="display:flex;flex-direction:column;gap:28px;">
+
+        <div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">Language &amp; UI</p>
+          <div class="skills-grid">
+            <div class="skill-card"><span class="skill-dot" style="background:#6741d9"></span><span class="skill-label">Swift</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#6741d9"></span><span class="skill-label">SwiftUI</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#6741d9"></span><span class="skill-label">UIKit</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#6741d9"></span><span class="skill-label">Xcode</span></div>
+          </div>
+        </div>
+
+        <div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">AI &amp; Machine Learning</p>
+          <div class="skills-grid">
+            <div class="skill-card"><span class="skill-dot" style="background:#2f9e44"></span><span class="skill-label">CoreML</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#2f9e44"></span><span class="skill-label">Vision Framework</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#2f9e44"></span><span class="skill-label">Create ML</span></div>
+          </div>
+        </div>
+
+        <div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">Maps &amp; Location</p>
+          <div class="skills-grid">
+            <div class="skill-card"><span class="skill-dot" style="background:#e67700"></span><span class="skill-label">MapKit</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#e67700"></span><span class="skill-label">CoreLocation</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#e67700"></span><span class="skill-label">Google Maps SDK</span></div>
+          </div>
+        </div>
+
+        <div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">Networking &amp; Data</p>
+          <div class="skills-grid">
+            <div class="skill-card"><span class="skill-dot" style="background:#3b5bdb"></span><span class="skill-label">RESTful APIs</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#3b5bdb"></span><span class="skill-label">Alamofire</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#3b5bdb"></span><span class="skill-label">CoreData</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#3b5bdb"></span><span class="skill-label">SQLite</span></div>
+          </div>
+        </div>
+
+        <div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">Tools &amp; Distribution</p>
+          <div class="skills-grid">
+            <div class="skill-card"><span class="skill-dot" style="background:#495057"></span><span class="skill-label">CocoaPods</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#495057"></span><span class="skill-label">App Store Connect</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#495057"></span><span class="skill-label">GoogleAds SDK</span></div>
+            <div class="skill-card"><span class="skill-dot" style="background:#495057"></span><span class="skill-label">Git</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <p class="section-label">Experience</p>
+      <h2 class="section-title">Work history</h2>
+      <p class="section-desc">From web design to full-stack iOS — a clear progression over 4+ years.</p>
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-date">Nov 2025 – Present</div>
+          <div>
+            <div class="exp-role">iOS App Developer</div>
+            <div class="exp-company">Softnoesis Private Limited · Surat</div>
+            <ul class="exp-bullets">
+              <li>Architecting and shipping production iOS apps using Swift and SwiftUI with consistent 4+ star ratings.</li>
+              <li>Integrating CoreML and Vision frameworks for on-device AI features, reducing cloud API dependency by ~40%.</li>
+              <li>Implementing GoogleAds SDK monetisation across multiple apps, contributing directly to product revenue.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">Jan 2025 – Nov 2025</div>
+          <div>
+            <div class="exp-role">iOS App Developer</div>
+            <div class="exp-company">BeetonZ Infotech · Surat</div>
+            <ul class="exp-bullets">
+              <li>Independently built and launched 10+ iOS apps from scratch — AI tools, audio processing, GPS and productivity.</li>
+              <li>Built RESTful API integrations with Alamofire enabling real-time data sync and optimised network performance.</li>
+              <li>Delivered GPS Field Area app using MapKit and CoreLocation, reaching hundreds of downloads post-launch.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">May 2023 – Aug 2023</div>
+          <div>
+            <div class="exp-role">PHP Developer</div>
+            <div class="exp-company">Weborative · Surat</div>
+            <ul class="exp-bullets">
+              <li>Built dynamic web applications in PHP and MySQL, delivering client projects on schedule.</li>
+              <li>Integrated REST APIs and built responsive UIs using HTML5, CSS, and Bootstrap.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">Mar 2022 – Apr 2023</div>
+          <div>
+            <div class="exp-role">Web Designer</div>
+            <div class="exp-company">SoftwebPOS · Surat</div>
+            <ul class="exp-bullets">
+              <li>Designed responsive web interfaces for POS products using React.js and Tailwind CSS.</li>
+              <li>Collaborated with product teams to iterate on UI prototypes, reducing revision cycles significantly.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <div class="contact-avatar">SG</div>
+        <h2>Let's build something together</h2>
+        <p>I'm available for freelance iOS projects — from MVPs to full App Store launches. Swift, SwiftUI, AI integration, GPS apps, and more.</p>
+        <div class="contact-links">
+          <a class="btn-primary" href="mailto:saurav.gathiyawala31@gmail.com">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            saurav.gathiyawala31@gmail.com
+          </a>
+          <a class="btn-secondary" href="https://www.linkedin.com/in/saurav-gathiyawala" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      © 2026 Saurav Gathiyawala · Surat, Gujarat, India · Built with HTML & CSS
+    </div>
+  </footer>
+
+  <script>
+    function filterApps(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.app-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const el = document.querySelector(a.getAttribute('href'));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+
+</body>
+</html>
